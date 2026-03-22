@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Capitais da Europa 🇪🇺</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0e1b3d;
+  --accent:#FFD600;
+  --green:#22d45e;
+  --red:#ff4f6a;
+  --blue:#38b2f5;
+  --card:#1a2b5e;
+  --card2:#243580;
+  --border:rgba(255,255,255,0.10);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+html,body{width:100%;min-height:100%;background:var(--bg);font-family:'Quicksand',sans-serif;color:#fff;overflow-x:hidden;}
+
+/* ── FUNDO ── */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(56,178,245,0.13),transparent),
+    radial-gradient(ellipse 70% 50% at 80% 90%,rgba(255,214,0,0.07),transparent),
+    radial-gradient(ellipse 60% 70% at 60% 40%,rgba(26,43,94,0.8),transparent),
+    linear-gradient(160deg,#070d24 0%,#0e1b3d 60%,#111f4a 100%);
+}
+/* Estrelas */
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 12%,rgba(255,255,255,0.9),transparent),
+    radial-gradient(1px 1px at 18% 45%,rgba(255,255,200,0.7),transparent),
+    radial-gradient(2px 2px at 32% 8%,rgba(255,255,255,0.8),transparent),
+    radial-gradient(1px 1px at 50% 35%,rgba(200,220,255,0.7),transparent),
+    radial-gradient(1.5px 1.5px at 68% 6%,rgba(255,255,255,0.85),transparent),
+    radial-gradient(1px 1px at 82% 52%,rgba(255,230,150,0.7),transparent),
+    radial-gradient(2px 2px at 12% 76%,rgba(255,255,255,0.6),transparent),
+    radial-gradient(1px 1px at 92% 20%,rgba(200,255,220,0.65),transparent),
+    radial-gradient(1.5px 1.5px at 44% 70%,rgba(255,255,255,0.75),transparent),
+    radial-gradient(1px 1px at 28% 90%,rgba(255,220,180,0.6),transparent),
+    radial-gradient(1px 1px at 74% 82%,rgba(200,200,255,0.55),transparent),
+    radial-gradient(2px 2px at 58% 58%,rgba(255,255,255,0.65),transparent),
+    radial-gradient(1px 1px at 88% 40%,rgba(255,255,255,0.5),transparent),
+    radial-gradient(1.5px 1.5px at 3% 62%,rgba(200,230,255,0.6),transparent);
+  animation:twinkle 5s ease-in-out infinite alternate;}
+@keyframes twinkle{0%{opacity:.55;}100%{opacity:1;}}
+
+#app{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:12px 12px 40px;}
+
+/* ── HEADER ── */
+header{text-align:center;padding:18px 0 10px;}
+header h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(26px,7vw,44px);
+  background:linear-gradient(135deg,#FFD600,#ffae00,#ff6b35);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:none;letter-spacing:1px;line-height:1.1;}
+header p{color:rgba(255,255,255,0.5);font-size:clamp(11px,3vw,14px);margin-top:5px;}
+
+.eu-badge{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,40,140,0.4);border:1px solid rgba(56,178,245,0.3);
+  border-radius:20px;padding:4px 14px;font-size:clamp(10px,2.5vw,12px);
+  color:rgba(255,255,255,0.6);font-weight:700;margin-top:7px;}
+
+/* ── MODO SELECTOR ── */
+#modeSelect{display:flex;gap:8px;justify-content:center;margin:12px 0 14px;flex-wrap:wrap;}
+.mode-btn{font-family:'Baloo 2',cursive;font-size:clamp(11px,3vw,13px);padding:7px 16px;
+  border-radius:24px;border:2px solid rgba(255,255,255,0.10);
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5);
+  cursor:pointer;transition:all .2s;}
+.mode-btn:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);}
+.mode-btn.active{border-color:var(--accent);color:var(--accent);
+  background:rgba(255,214,0,0.10);box-shadow:0 0 14px rgba(255,214,0,0.18);}
+
+/* ── STATS ── */
+#stats{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap;}
+.stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;padding:7px 14px;text-align:center;backdrop-filter:blur(8px);}
+.stat-val{font-family:'Baloo 2',cursive;font-size:clamp(20px,5vw,28px);color:var(--accent);}
+.stat-lbl{font-size:9px;color:rgba(255,255,255,0.35);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+
+/* ── PROGRESSO ── */
+#progress{height:6px;background:rgba(255,255,255,0.07);border-radius:4px;margin-bottom:12px;overflow:hidden;}
+#progressBar{height:100%;background:linear-gradient(90deg,var(--green),var(--blue),#a855f7);
+  border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+
+/* ── MASCOTE ── */
+#vbArea{display:flex;align-items:center;gap:12px;justify-content:center;margin:4px 0 14px;}
+#vbRobot{width:clamp(44px,11vw,62px);animation:vbFloat 3s ease-in-out infinite;flex-shrink:0;
+  filter:drop-shadow(0 4px 14px rgba(56,178,245,0.35));}
+@keyframes vbFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(0);}95%{transform:scaleY(1);}}
+@keyframes waveVB{0%{transform:rotate(0deg);}25%{transform:rotate(-20deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-20deg);}100%{transform:rotate(0deg);}}
+@keyframes vbDance{0%{transform:translateY(0) rotate(0);}20%{transform:translateY(-14px) rotate(-10deg);}40%{transform:translateY(0) rotate(0);}60%{transform:translateY(-14px) rotate(10deg);}80%{transform:translateY(0) rotate(0);}100%{transform:translateY(0) rotate(0);}}
+@keyframes vbShake{0%,100%{transform:translateX(0) rotate(0);}20%{transform:translateX(-6px) rotate(-5deg);}40%{transform:translateX(6px) rotate(5deg);}60%{transform:translateX(-6px) rotate(-5deg);}80%{transform:translateX(6px) rotate(5deg);}}
+#vbBalloon{background:rgba(8,14,40,0.8);border:1.5px solid rgba(255,214,0,0.3);
+  border-radius:16px;padding:8px 14px;font-family:'Baloo 2',cursive;color:var(--accent);
+  font-size:clamp(11px,3vw,13px);text-align:left;position:relative;
+  max-width:min(280px,65vw);line-height:1.45;backdrop-filter:blur(10px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:all .3s;}
+#vbBalloon::before{content:'';position:absolute;left:-11px;top:16px;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;
+  border-right:12px solid rgba(255,214,0,0.3);}
+
+/* ── ROUND INFO ── */
+#roundInfo{text-align:center;font-family:'Baloo 2',cursive;
+  font-size:clamp(12px,3vw,15px);color:rgba(255,255,255,0.4);margin-bottom:12px;}
+
+/* ── GAME AREA (drag & drop) ── */
+#gameArea{display:flex;flex-direction:column;gap:16px;}
+#colFlags{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(clamp(110px,26vw,150px),1fr));
+  gap:10px;}
+#colCapitals{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  background:rgba(255,255,255,0.03);border:1.5px dashed rgba(255,255,255,0.10);
+  border-radius:18px;padding:12px 10px;min-height:60px;}
+
+/* ── FLAG CARD ── */
+.flag-card{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:16px;
+  padding:8px 8px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  position:relative;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  animation:cardIn .35s ease both;
+  box-shadow:var(--shadow);}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.flag-card canvas{border-radius:8px;border:1px solid rgba(255,255,255,0.15);display:block;max-width:100%;}
+.flag-card .country-name{font-family:'Baloo 2',cursive;font-size:clamp(9px,2.2vw,12px);
+  color:rgba(255,255,255,0.7);text-align:center;line-height:1.2;}
+
+/* Drop zone dentro do flag card */
+.drop-zone{
+  width:100%;min-height:28px;
+  border:2px dashed rgba(255,255,255,0.18);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',cursive;font-size:clamp(9px,2vw,11px);
+  color:rgba(255,255,255,0.25);
+  transition:all .2s;
+  padding:3px 4px;
+  text-align:center;
+  margin-top:2px;}
+.drop-zone.drag-over{border-color:var(--accent);background:rgba(255,214,0,0.10);color:var(--accent);transform:scale(1.03);}
+.drop-zone.matched-green{border-style:solid;border-color:var(--green);background:rgba(34,212,94,0.12);color:var(--green);font-weight:700;}
+.drop-zone.matched-red{border-style:solid;border-color:var(--red);background:rgba(255,79,106,0.10);color:var(--red);}
+
+/* ── CAPITAL CHIP ── */
+.cap-chip{
+  background:var(--card2);
+  border:2px solid rgba(56,178,245,0.22);
+  border-radius:30px;
+  padding:8px 14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:grab;
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(11px,2.8vw,14px);
+  color:#fff;
+  font-weight:700;
+  transition:transform .15s,box-shadow .2s,border-color .2s,opacity .2s;
+  animation:chipIn .3s ease both;
+  box-shadow:0 3px 12px rgba(0,0,0,0.35);
+  user-select:none;-webkit-user-select:none;
+  touch-action:none;
+  white-space:nowrap;}
+@keyframes chipIn{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
+.cap-chip:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 20px rgba(56,178,245,0.3);border-color:rgba(56,178,245,0.5);}
+.cap-chip:active{transform:scale(0.95);}
+.cap-chip.dragging{opacity:0.3;transform:scale(0.95);cursor:grabbing;}
+.cap-chip-icon{font-size:clamp(14px,3.5vw,17px);line-height:1;}
+.cap-chip-text{text-align:center;}
+
+/* Touch drag ghost */
+#dragGhost{
+  position:fixed;z-index:9999;pointer-events:none;
+  background:var(--card2);border:2px solid var(--accent);
+  border-radius:14px;padding:10px 14px;
+  font-family:'Baloo 2',cursive;font-size:15px;color:var(--accent);
+  font-weight:700;white-space:nowrap;
+  box-shadow:0 8px 30px rgba(255,214,0,0.25);
+  display:none;transform:translate(-50%,-50%);}
+
+/* ── RESULT BANNER ── */
+#resultBanner{display:none;text-align:center;
+  background:rgba(34,212,94,0.07);border:2px solid rgba(34,212,94,0.3);
+  border-radius:18px;padding:18px;margin-top:16px;backdrop-filter:blur(10px);
+  animation:bannerIn .4s ease both;}
+@keyframes bannerIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+#resultBanner h2{font-family:'Baloo 2',cursive;font-size:clamp(22px,6vw,32px);color:var(--green);}
+#resultBanner p{color:rgba(255,255,255,0.6);font-size:clamp(12px,3vw,15px);margin-top:6px;}
+
+/* ── BOTÕES ── */
+#btnArea{text-align:center;margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn-main{font-family:'Baloo 2',cursive;
+  background:linear-gradient(135deg,#ff9500,#ff3d00);
+  border:none;color:#fff;font-size:clamp(14px,4vw,18px);
+  padding:12px 34px;border-radius:50px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,100,0,0.4);transition:transform .1s,box-shadow .2s;}
+.btn-main:hover{box-shadow:0 8px 28px rgba(255,100,0,0.55);}
+.btn-main:active{transform:scale(0.96);}
+.btn-sec{font-family:'Baloo 2',cursive;
+  background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.6);font-size:clamp(12px,3.5vw,15px);
+  padding:10px 22px;border-radius:50px;cursor:pointer;backdrop-filter:blur(6px);transition:all .15s;}
+.btn-sec:hover{background:rgba(255,255,255,0.09);color:rgba(255,255,255,0.85);}
+.btn-sec:active{transform:scale(0.96);}
+
+.credit{text-align:center;color:rgba(255,255,255,0.18);font-size:11px;margin-top:24px;
+  font-family:'Baloo 2',cursive;letter-spacing:.5px;}
+
+/* Animações de acerto/erro */
+@keyframes popMatch{0%{transform:scale(1);}40%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes shakeCard{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+.anim-match{animation:popMatch .4s ease!important;}
+.anim-shake{animation:shakeCard .35s ease!important;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🌍 Capitais da Europa</h1>
+    <p>Arrasta a capital para cima da bandeira correta!</p>
+    <div class="eu-badge">🇪🇺 27 Países da União Europeia</div>
+  </header>
+
+  <!-- Mascote -->
+  <div id="vbArea">
+    <div id="vbRobot">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vbBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+          <linearGradient id="vbVg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.18)"/>
+        <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#vbBg)"/>
+        <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+        <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#vbBg)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vbVg)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="#e5f2ff" opacity="0.9" style="transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;"/>
+        <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+        <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+        <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+        <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+        <rect x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb" style="transform-origin:65px 44px;animation:waveVB 1.5s ease-in-out infinite;"/>
+        <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+        <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+      </svg>
+    </div>
+    <div id="vbBalloon">Olá! Sou o VanBerto 🤖<br>Arrasta as capitais para as bandeiras certas!</div>
+  </div>
+
+  <div id="modeSelect">
+    <button class="mode-btn active" data-mode="capital" onclick="setMode('capital')">🏛 Capitais</button>
+    <button class="mode-btn" data-mode="icon" onclick="setMode('icon')">🎭 Símbolos</button>
+    <button class="mode-btn" data-mode="name" onclick="setMode('name')">🌍 Nomes</button>
+  </div>
+
+  <div id="stats">
+    <div class="stat"><div class="stat-val" id="statScore">0</div><div class="stat-lbl">Pontos</div></div>
+    <div class="stat"><div class="stat-val" id="statRight">0</div><div class="stat-lbl">✅ Certas</div></div>
+    <div class="stat"><div class="stat-val" id="statWrong">0</div><div class="stat-lbl">❌ Erros</div></div>
+    <div class="stat"><div class="stat-val" id="statRound">1/7</div><div class="stat-lbl">Ronda</div></div>
+  </div>
+
+  <div id="progress"><div id="progressBar" style="width:0%"></div></div>
+  <div id="roundInfo">Arrasta cada capital para a bandeira certa! 🏛</div>
+
+  <div id="gameArea">
+    <div id="colFlags"></div>
+    <div id="colCapitals"></div>
+  </div>
+  <div id="capsLabel" style="text-align:center;font-family:'Baloo 2',cursive;font-size:clamp(10px,2.5vw,13px);color:rgba(255,255,255,0.3);margin-top:4px;">⬆ Arrasta para a bandeira certa</div>
+
+  <div id="resultBanner">
+    <h2 id="resultTitle">🎉 Ronda completa!</h2>
+    <p id="resultText"></p>
+  </div>
+
+  <div id="btnArea">
+    <button class="btn-main" id="btnNext" onclick="restart()" style="display:none">🔄 Jogar de Novo</button>
+    <button class="btn-sec" onclick="restart()">🔄 Recomeçar</button>
+  </div>
+
+  <p class="credit">Professora: Vanda Várzea</p>
+</div>
+
+<!-- Ghost para touch drag -->
+<div id="dragGhost"></div>
+
+<script>
+// ── DADOS ──────────────────────────────────────────────────────────
+const COUNTRIES=[
+  {name:'Portugal',   capital:'Lisboa',       icon:'🐓'},
+  {name:'Espanha',    capital:'Madrid',       icon:'💃'},
+  {name:'França',     capital:'Paris',        icon:'🗼'},
+  {name:'Alemanha',   capital:'Berlim',       icon:'🍺'},
+  {name:'Itália',     capital:'Roma',         icon:'🍕'},
+  {name:'Países Baixos', capital:'Amsterdão', icon:'🌷'},
+  {name:'Bélgica',    capital:'Bruxelas',     icon:'🧇'},
+  {name:'Polónia',    capital:'Varsóvia',     icon:'🦅'},
+  {name:'Suécia',     capital:'Estocolmo',    icon:'🌌'},
+  {name:'Áustria',    capital:'Viena',        icon:'🎵'},
+  {name:'Grécia',     capital:'Atenas',       icon:'🏛️'},
+  {name:'Dinamarca',  capital:'Copenhaga',    icon:'🧜'},
+  {name:'Finlândia',  capital:'Helsínquia',   icon:'🎅'},
+  {name:'Irlanda',    capital:'Dublim',       icon:'🍀'},
+  {name:'Roménia',    capital:'Bucareste',    icon:'🧛'},
+  {name:'Hungria',    capital:'Budapeste',    icon:'🌉'},
+  {name:'Croácia',    capital:'Zagrebe',      icon:'🏖️'},
+  {name:'Bulgária',   capital:'Sófia',        icon:'🌹'},
+  {name:'Eslováquia', capital:'Bratislava',   icon:'⛪'},
+  {name:'Malta',      capital:'Valeta',       icon:'⛵'},
+  {name:'Luxemburgo', capital:'Luxemburgo',   icon:'💰'},
+  {name:'República Checa', capital:'Praga',   icon:'🏰'},
+  {name:'Eslovénia',  capital:'Liubliana',    icon:'🏔️'},
+  {name:'Estónia',    capital:'Taline',       icon:'💻'},
+  {name:'Letónia',    capital:'Riga',         icon:'🎶'},
+  {name:'Lituânia',   capital:'Vínius',       icon:'✝️'},
+  {name:'Chipre',     capital:'Nicósia',      icon:'☀️'},
+];
+
+// ── FONÉTICA CORRIGIDA ─────────────────────────────────────────────
+// Objetivo: pronunciação natural em pt-PT pelo sintetizador
+const CAPITAL_PHONETIC={
+  'Lisboa':     'Lisboa',
+  'Madrid':     'Madride',
+  'Paris':      'Pari',
+  'Berlim':     'Berlim',
+  'Roma':       'Roma',
+  'Amsterdão':  'Amsterdão',
+  'Amesterdão': 'Amsterdão',
+  'Bruxelas':   'Bruxelas',
+  'Varsóvia':   'Varssóvia',
+  'Estocolmo':  'Estocolmo',
+  'Viena':      'Viena',
+  'Atenas':     'Atenas',
+  'Copenhaga':  'Copenhaga',
+  'Helsínquia': 'Helssínquia',
+  'Dublim':     'Dublim',
+  'Bucareste':  'Bucareste',
+  'Budapeste':  'Budapeste',
+  'Zagrebe':    'Zágrebi',
+  'Sófia':      'Sófia',
+  'Bratislava': 'Bratisslava',
+  'Valeta':     'Valeta',
+  'Luxemburgo': 'Luxemburgo',
+  'Praga':      'Praga',
+  'Liubliana':  'Liubliana',
+  'Taline':     'Taline',
+  'Tallinn':    'Taline',
+  'Riga':       'Riga',
+  'Vínius':     'Vínius',
+  'Vilnius':    'Vínius',
+  'Nicósia':    'Nicózia',
+};
+
+// ── ESTADO ────────────────────────────────────────────────────────
+const PER_ROUND=4;
+let mode='capital';
+let allRounds=[];       // array de rondas (cada uma = 4 países)
+let currentRound=0;
+let roundCountries=[];  // países da ronda actual (4)
+let matchedCount=0;     // quantos já acertaram nesta ronda
+let score=0,right=0,wrong=0;
+let draggingChip=null;
+
+// ── DRAG & DROP (desktop) ─────────────────────────────────────────
+function initDrag(chipEl, roundIdx){
+  chipEl.draggable=true;
+  chipEl.addEventListener('dragstart', e=>{
+    draggingChip={roundIdx, el:chipEl};
+    chipEl.classList.add('dragging');
+    e.dataTransfer.effectAllowed='move';
+    e.dataTransfer.setData('text/plain',String(roundIdx));
+  });
+  chipEl.addEventListener('dragend', ()=>{
+    chipEl.classList.remove('dragging');
+    draggingChip=null;
+  });
+}
+
+function initDropZone(dropEl, slotIdx){
+  dropEl.addEventListener('dragover', e=>{
+    e.preventDefault();
+    if(!dropEl.classList.contains('matched-green'))
+      dropEl.classList.add('drag-over');
+  });
+  dropEl.addEventListener('dragleave', ()=>{
+    dropEl.classList.remove('drag-over');
+  });
+  dropEl.addEventListener('drop', e=>{
+    e.preventDefault();
+    dropEl.classList.remove('drag-over');
+    const roundIdx=parseInt(e.dataTransfer.getData('text/plain'));
+    handleDrop(slotIdx, roundIdx);
+  });
+}
+
+// ── TOUCH DRAG ────────────────────────────────────────────────────
+let touchDragging=null;
+const ghost=document.getElementById('dragGhost');
+
+function initTouchDrag(chipEl, roundIdx, label){
+  chipEl.addEventListener('touchstart', e=>{
+    if(chipEl.style.pointerEvents==='none')return;
+    e.preventDefault();
+    touchDragging={roundIdx, el:chipEl};
+    ghost.textContent='🏛 '+label;
+    ghost.style.display='block';
+    const t=e.touches[0];
+    ghost.style.left=t.clientX+'px';
+    ghost.style.top=t.clientY+'px';
+    chipEl.classList.add('dragging');
+  },{passive:false});
+
+  chipEl.addEventListener('touchmove', e=>{
+    if(!touchDragging)return;
+    e.preventDefault();
+    const t=e.touches[0];
+    ghost.style.left=t.clientX+'px';
+    ghost.style.top=t.clientY+'px';
+    document.querySelectorAll('.drop-zone').forEach(dz=>dz.classList.remove('drag-over'));
+    const el=document.elementFromPoint(t.clientX,t.clientY);
+    const dz=el?.closest('.drop-zone');
+    if(dz&&!dz.classList.contains('matched-green')) dz.classList.add('drag-over');
+  },{passive:false});
+
+  chipEl.addEventListener('touchend', e=>{
+    if(!touchDragging)return;
+    e.preventDefault();
+    const t=e.changedTouches[0];
+    const el=document.elementFromPoint(t.clientX,t.clientY);
+    const dz=el?.closest('.drop-zone');
+    document.querySelectorAll('.drop-zone').forEach(d=>d.classList.remove('drag-over'));
+    ghost.style.display='none';
+    chipEl.classList.remove('dragging');
+    if(dz){
+      const slotIdx=parseInt(dz.getAttribute('data-slot-idx'));
+      handleDrop(slotIdx, touchDragging.roundIdx);
+    }
+    touchDragging=null;
+  },{passive:false});
+}
+
+function getLabel(c){
+  if(mode==='capital') return c.capital;
+  if(mode==='icon') return c.icon;
+  return c.name;
+}
+
+// ── RENDER RONDA ──────────────────────────────────────────────────
+function renderRound(){
+  const colFlags=document.getElementById('colFlags');
+  const colCapitals=document.getElementById('colCapitals');
+  colFlags.innerHTML=''; colCapitals.innerHTML='';
+  matchedCount=0;
+
+  const n=roundCountries.length;
+  const cols=window.innerWidth<420 ? 2 : 4;
+  const cardW=Math.floor((Math.min(window.innerWidth,700)-28)/cols - 10);
+  const FW=Math.min(cardW,150);
+  const FH=Math.round(FW*0.62);
+
+  // Bandeiras em grelha (cima)
+  roundCountries.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='flag-card';
+    card.setAttribute('data-slot-idx',i);
+    card.style.animationDelay=(i*0.07)+'s';
+
+    const cv=document.createElement('canvas');
+    cv.width=FW; cv.height=FH;
+    cv.style.width=FW+'px'; cv.style.height=FH+'px';
+    const ctx=cv.getContext('2d');
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(0,0,FW,FH,5); else ctx.rect(0,0,FW,FH);
+    ctx.clip();
+    drawFlag(ctx,c.name,FW/2,FH/2,FW,FH);
+    card.appendChild(cv);
+
+    const nm=document.createElement('div');
+    nm.className='country-name'; nm.textContent=c.name;
+    card.appendChild(nm);
+
+    const dz=document.createElement('div');
+    dz.className='drop-zone';
+    dz.setAttribute('data-slot-idx',i);
+    dz.textContent='Largar aqui…';
+    initDropZone(dz,i);
+    card.appendChild(dz);
+
+    colFlags.appendChild(card);
+  });
+
+  // Chips de capitais embaralhados (baixo)
+  const order=shuffle(roundCountries.map((_,i)=>i));
+  order.forEach((roundIdx,pos)=>{
+    const c=roundCountries[roundIdx];
+    const chip=document.createElement('div');
+    chip.className='cap-chip';
+    chip.setAttribute('data-round-idx',roundIdx);
+    chip.style.animationDelay=(pos*0.07)+'s';
+
+    const icon=document.createElement('span');
+    icon.className='cap-chip-icon';
+    icon.textContent=mode==='icon'?c.icon:(mode==='name'?'🌍':'🏛');
+
+    const txt=document.createElement('span');
+    txt.className='cap-chip-text';
+    txt.textContent=getLabel(c);
+
+    chip.appendChild(icon); chip.appendChild(txt);
+    initDrag(chip, roundIdx);
+    initTouchDrag(chip, roundIdx, getLabel(c));
+    chip.addEventListener('click',()=>{
+      if(chip.style.pointerEvents!=='none')
+        speak(CAPITAL_PHONETIC[c.capital]||c.capital);
+    });
+    colCapitals.appendChild(chip);
+  });
+}
+
+// ── LÓGICA DE DROP ────────────────────────────────────────────────
+function handleDrop(slotIdx, roundIdx){
+  const dropEl=document.querySelector(`.drop-zone[data-slot-idx="${slotIdx}"]`);
+  const flagCard=document.querySelector(`.flag-card[data-slot-idx="${slotIdx}"]`);
+  const chipEl=document.querySelector(`.cap-chip[data-round-idx="${roundIdx}"]`);
+
+  if(!dropEl||!flagCard||!chipEl||chipEl.style.pointerEvents==='none')return;
+  if(dropEl.classList.contains('matched-green'))return;
+
+  const isCorrect=(roundIdx===slotIdx);
+  const c=roundCountries[slotIdx];
+
+  if(isCorrect){
+    right++; score+=10; matchedCount++;
+
+    dropEl.textContent='✓ '+getLabel(roundCountries[roundIdx]);
+    dropEl.classList.add('matched-green');
+
+    chipEl.style.transition='all 0.3s ease';
+    chipEl.style.opacity='0'; chipEl.style.transform='scale(0.8)';
+    chipEl.style.pointerEvents='none';
+    setTimeout(()=>{ chipEl.style.display='none'; },300);
+
+    flagCard.classList.add('anim-match');
+    setTimeout(()=>flagCard.classList.remove('anim-match'),450);
+
+    speak(c.name+'. Capital: '+CAPITAL_PHONETIC[c.capital]);
+    vbCorrect();
+    updateStats(); updateProgress();
+
+    if(matchedCount===roundCountries.length) setTimeout(completeRound,700);
+
+  } else {
+    wrong++; score=Math.max(0,score-3);
+    dropEl.classList.add('matched-red');
+    setTimeout(()=>dropEl.classList.remove('matched-red'),500);
+    flagCard.classList.add('anim-shake');
+    setTimeout(()=>flagCard.classList.remove('anim-shake'),400);
+    vbWrong(); updateStats();
+  }
+}
+
+// ── RONDAS / RESTART ─────────────────────────────────────────────
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function buildRounds(){
+  const all=shuffle([...COUNTRIES]);
+  allRounds=[];
+  for(let i=0;i<all.length;i+=PER_ROUND) allRounds.push(all.slice(i,i+PER_ROUND));
+}
+
+function restart(){
+  score=0; right=0; wrong=0; currentRound=0;
+  buildRounds();
+  document.getElementById('resultBanner').style.display='none';
+  document.getElementById('btnNext').style.display='none';
+  startRound();
+}
+
+function startRound(){
+  roundCountries=allRounds[currentRound]||[];
+  document.getElementById('resultBanner').style.display='none';
+  document.getElementById('btnNext').style.display='none';
+  renderRound(); updateStats(); updateProgress();
+}
+
+function nextRound(){
+  currentRound++;
+  if(currentRound>=allRounds.length){ completeGame(); return; }
+  startRound();
+}
+
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  restart();
+}
+
+function updateStats(){
+  document.getElementById('statScore').textContent=score;
+  document.getElementById('statRight').textContent=right;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statRound').textContent=(currentRound+1)+'/'+allRounds.length;
+}
+function updateProgress(){
+  document.getElementById('progressBar').style.width=(((currentRound+(matchedCount/PER_ROUND))/allRounds.length)*100)+'%';
+}
+
+function completeRound(){
+  const isLast=currentRound+1>=allRounds.length;
+  const banner=document.getElementById('resultBanner');
+  const acc=Math.round((right/(right+wrong||1))*100);
+  banner.style.display='block';
+  document.getElementById('resultTitle').textContent=isLast?'🏆 Parabéns! Terminaste!':'🎉 Ronda completa!';
+  document.getElementById('resultText').textContent=`${right} certas · ${wrong} erros · ${acc}% precisão · ${score} pontos`;
+  const btn=document.getElementById('btnNext');
+  if(isLast){
+    btn.textContent='🔄 Jogar de Novo';
+    btn.onclick=restart;
+    vbSay('Parabéns! Conheces todas as capitais da UE! 🏆');
+    speak('Parabéns! Terminaste o jogo!');
+  } else {
+    btn.textContent='Próxima Ronda →';
+    btn.onclick=nextRound;
+  }
+  btn.style.display='inline-block';
+}
+
+function completeGame(){ completeRound(); }
+
+// ── MASCOTE ──────────────────────────────────────────────────────
+const VB_IDLE=['Arrasta a capital para a bandeira certa! 🏛','Carrega numa capital para a ouvir! 🔊','Sabes todas as 27 capitais da UE? 🌍','Cada erro custa 3 pontos, cuidado! ⚠️'];
+const VB_OK=['Muito bem! 🎉','Boa! Continua assim! ⭐','Correto! És incrível! 🏆','Excelente! 👏','Fantástico! 🌟'];
+const VB_ERR=['Ops! Tenta outra vez! 😅','Quase! Não desistas! 💪','Hmm, não é essa! 🤔','Continua! 🔄'];
+let vbTimer=null;
+function vbSay(msg){
+  const el=document.getElementById('vbBalloon');
+  if(el){el.textContent=msg;}
+  clearTimeout(vbTimer);
+  vbTimer=setTimeout(()=>{if(el)el.textContent=VB_IDLE[Math.floor(Math.random()*VB_IDLE.length)];},3500);
+}
+function vbCorrect(){vbSay(VB_OK[Math.floor(Math.random()*VB_OK.length)]);
+  const r=document.getElementById('vbRobot');if(r){r.style.animation='vbDance .8s ease';setTimeout(()=>r.style.animation='vbFloat 3s ease-in-out infinite',850);}}
+function vbWrong(){vbSay(VB_ERR[Math.floor(Math.random()*VB_ERR.length)]);
+  const r=document.getElementById('vbRobot');if(r){r.style.animation='vbShake .4s ease';setTimeout(()=>r.style.animation='vbFloat 3s ease-in-out infinite',450);}}
+setInterval(()=>{const el=document.getElementById('vbBalloon');if(el)el.textContent=VB_IDLE[Math.floor(Math.random()*VB_IDLE.length)];},6000);
+
+// ── SÍNTESE DE VOZ ────────────────────────────────────────────────
+function speak(txt){
+  if(!txt||!window.speechSynthesis)return;
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang='pt-PT';u.rate=0.82;u.pitch=1.05;
+    const vs=window.speechSynthesis.getVoices();
+    const pt=vs.find(v=>v.lang==='pt-PT')||vs.find(v=>v.lang.startsWith('pt'));
+    if(pt)u.voice=pt;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+// ── DESENHO DAS BANDEIRAS ─────────────────────────────────────────
+function drawFlag(c2,name,cx,cy,fw,fh){
+  const x=cx-fw/2,y=cy-fh/2,w=fw,h=fh;
+  c2.save();
+  const hs=(cols,rats)=>{const tot=rats?rats.reduce((a,b)=>a+b,0):cols.length;let yy=y;cols.forEach((col,i)=>{const sh=h*(rats?rats[i]/tot:1/cols.length);c2.fillStyle=col;c2.fillRect(x,yy,w,sh+0.5);yy+=sh;});};
+  const vs=(cols,rats)=>{const tot=rats?rats.reduce((a,b)=>a+b,0):cols.length;let xx=x;cols.forEach((col,i)=>{const sw=w*(rats?rats[i]/tot:1/cols.length);c2.fillStyle=col;c2.fillRect(xx,y,sw+0.5,h);xx+=sw;});};
+  const nc=(bg,cc,xp,th)=>{c2.fillStyle=bg;c2.fillRect(x,y,w,h);const t=th||h*0.20,xpos=xp||w*0.333;c2.fillStyle=cc;c2.fillRect(x,cy-t/2,w,t);c2.fillRect(x+xpos-t/2,y,t,h);};
+  const s5=(sx,sy,r,col)=>{c2.save();c2.fillStyle=col;c2.beginPath();for(let k=0;k<5;k++){const a=k*Math.PI*2/5-Math.PI/2,b=a+Math.PI/5;c2.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r);c2.lineTo(sx+Math.cos(b)*r*0.382,sy+Math.sin(b)*r*0.382);}c2.closePath();c2.fill();c2.restore();};
+
+  switch(name){
+    case 'Portugal':{
+      c2.fillStyle='#006600';c2.fillRect(x,y,w*0.40,h);
+      c2.fillStyle='#C8102E';c2.fillRect(x+w*0.40,y,w*0.60,h);
+      const er=h*0.270,ex=cx-w*0.010,ey=cy;
+      c2.strokeStyle='#D4AF37';c2.lineWidth=h*0.048;c2.beginPath();c2.arc(ex,ey,er,0,Math.PI*2);c2.stroke();
+      c2.save();c2.beginPath();c2.arc(ex,ey,er,0,Math.PI*2);c2.clip();
+      c2.lineWidth=h*0.040;
+      c2.beginPath();c2.ellipse(ex,ey,er,er*0.38,0,0,Math.PI*2);c2.stroke();
+      c2.beginPath();c2.ellipse(ex,ey,er,er*0.38,Math.PI*0.30,0,Math.PI*2);c2.stroke();
+      c2.beginPath();c2.moveTo(ex-er,ey);c2.lineTo(ex+er,ey);c2.stroke();
+      c2.restore();
+      const sw=w*0.145,sh=h*0.245,ex0=ex-sw/2,ey0=ey-sh/2;
+      c2.fillStyle='#003DA5';c2.beginPath();if(c2.roundRect)c2.roundRect(ex0,ey0,sw,sh,h*0.02);else c2.rect(ex0,ey0,sw,sh);c2.fill();
+      const qr=h*0.026;
+      [[0,0],[0,-sh*0.25],[0,sh*0.25],[-sw*0.27,0],[sw*0.27,0]].forEach(([dx,dy])=>{
+        const qx=ex+dx,qy=ey+dy;
+        c2.fillStyle='#fff';c2.fillRect(qx-qr,qy-qr*1.2,qr*2,qr*2.4);
+        c2.fillStyle='#003DA5';
+        [[-0.42,-0.42],[0.42,-0.42],[-0.42,0.42],[0.42,0.42],[0,0]].forEach(([ax,ay])=>{c2.beginPath();c2.arc(qx+ax*qr,qy+ay*qr*1.1,qr*0.23,0,Math.PI*2);c2.fill();});
+      });
+      c2.strokeStyle='#C8102E';c2.lineWidth=h*0.028;
+      c2.beginPath();c2.moveTo(ex0-h*0.028,ey0-h*0.028);c2.lineTo(ex0+sw+h*0.028,ey0-h*0.028);c2.lineTo(ex0+sw+h*0.028,ey0+sh*0.72);c2.quadraticCurveTo(ex,ey0+sh*1.08,ex0-h*0.028,ey0+sh*0.72);c2.closePath();c2.stroke();
+      break;
+    }
+    case 'Espanha':{
+      c2.fillStyle='#AA151B';c2.fillRect(x,y,w,h);c2.fillStyle='#F1BF00';c2.fillRect(x,y+h*0.25,w,h*0.50);
+      const bx=cx-w*0.125,by=cy,bw=w*0.175,bh=h*0.36;
+      c2.save();c2.beginPath();c2.moveTo(bx-bw/2,by-bh/2);c2.lineTo(bx+bw/2,by-bh/2);c2.lineTo(bx+bw/2,by+bh*0.30);c2.quadraticCurveTo(bx,by+bh*0.52,bx-bw/2,by+bh*0.30);c2.closePath();c2.clip();
+      c2.fillStyle='#AA151B';c2.fillRect(bx-bw/2,by-bh/2,bw/2,bh/2);
+      c2.fillStyle='#C8C0B0';c2.fillRect(bx,by-bh/2,bw/2,bh/2);
+      for(let i=0;i<4;i++)c2.fillStyle=['#AA151B','#F1BF00','#AA151B','#F1BF00'][i],c2.fillRect(bx-bw/2+i*bw/9+bw*0.025,by,bw*0.085,bh/2);
+      c2.fillStyle='#8B0000';c2.fillRect(bx,by,bw/2,bh/2);c2.restore();
+      c2.fillStyle='#F1BF00';c2.fillRect(bx-bw*0.28,by-bh*0.535,bw*0.56,bh*0.095);
+      break;
+    }
+    case 'França':    vs(['#002395','#EDEDED','#ED2939']);break;
+    case 'Alemanha':  hs(['#000000','#DD0000','#FFCE00']);break;
+    case 'Itália':    vs(['#009246','#F1F2F1','#CE2B37']);break;
+    case 'Países Baixos': hs(['#AE1C28','#FEFEFE','#21468B']);break;
+    case 'Bélgica':   vs(['#000000','#FAE042','#EF3340'],[0.285,0.43,0.285]);break;
+    case 'Polónia':   hs(['#FEFEFE','#DC143C']);break;
+    case 'Suécia':    nc('#006AA7','#FECC02',w*0.333,h*0.195);break;
+    case 'Áustria':   hs(['#ED2939','#FEFEFE','#ED2939']);break;
+    case 'Grécia':{
+      const gs=h/9;for(let i=0;i<9;i++){c2.fillStyle=i%2===0?'#0D5EAF':'#FEFEFE';c2.fillRect(x,y+i*gs,w,gs+0.5);}
+      c2.fillStyle='#0D5EAF';c2.fillRect(x,y,w*0.40,h*5/9);
+      c2.fillStyle='#FEFEFE';const ct=h*5/9/5;c2.fillRect(x,y+h*5/9/2-ct/2,w*0.40,ct);c2.fillRect(x+w*0.40/2-ct/2,y,ct,h*5/9);break;
+    }
+    case 'Dinamarca': nc('#C60C30','#FEFEFE',w*0.333,h*0.195);break;
+    case 'Finlândia': nc('#FEFEFE','#003580',w*0.333,h*0.195);break;
+    case 'Irlanda':   vs(['#169B62','#FEFEFE','#FF883E']);break;
+    case 'Roménia':   vs(['#002B7F','#FCD116','#CE1126']);break;
+    case 'Hungria':   hs(['#CE2939','#FEFEFE','#436F4D']);break;
+    case 'Bulgária':  hs(['#FEFEFE','#00966E','#D62612']);break;
+    case 'Estónia':   hs(['#0072CE','#000000','#FEFEFE']);break;
+    case 'Letónia':   hs(['#9E3039','#FEFEFE','#9E3039'],[2,1,2]);break;
+    case 'Lituânia':  hs(['#FDB913','#006A44','#C1272D']);break;
+    case 'Luxemburgo':hs(['#EF3340','#FEFEFE','#00A3E0']);break;
+    case 'República Checa':{
+      c2.fillStyle='#D7141A';c2.fillRect(x,y,w,h);c2.fillStyle='#FEFEFE';c2.fillRect(x,y,w,h/2);
+      c2.fillStyle='#11457E';c2.beginPath();c2.moveTo(x,y);c2.lineTo(x+w*0.44,cy);c2.lineTo(x,y+h);c2.closePath();c2.fill();break;
+    }
+    case 'Croácia':{
+      hs(['#FF0000','#FEFEFE','#171796']);
+      const cs=h*0.082,gW=cs*5,gH=cs*5,gx2=cx-gW/2,gy2=cy-gH/2;
+      for(let ri=0;ri<5;ri++)for(let ci=0;ci<5;ci++){c2.fillStyle=(ri+ci)%2===0?'#FF0000':'#FEFEFE';c2.fillRect(gx2+ci*cs,gy2+ri*cs,cs+0.5,cs+0.5);}
+      c2.strokeStyle='rgba(0,0,60,0.30)';c2.lineWidth=h*0.013;c2.strokeRect(gx2,gy2,gW,gH);break;
+    }
+    case 'Eslováquia':{
+      hs(['#FEFEFE','#0B4EA2','#EE1C25']);
+      const skx=x+w*0.065,sky=y+h*0.09,skw=w*0.305,skh=h*0.82;
+      c2.fillStyle='#0B4EA2';c2.beginPath();c2.moveTo(skx,sky);c2.lineTo(skx+skw,sky);c2.lineTo(skx+skw,sky+skh*0.62);c2.quadraticCurveTo(skx+skw/2,sky+skh,skx,sky+skh*0.62);c2.closePath();c2.fill();
+      const m=skw*0.085;c2.fillStyle='#EE1C25';c2.beginPath();c2.moveTo(skx+m,sky+m);c2.lineTo(skx+skw-m,sky+m);c2.lineTo(skx+skw-m,sky+skh*0.58);c2.quadraticCurveTo(skx+skw/2,sky+skh*0.92,skx+m,sky+skh*0.58);c2.closePath();c2.fill();
+      c2.fillStyle='#0B4EA2';const m2=m*1.7;c2.beginPath();c2.moveTo(skx+m2,sky+m2);c2.lineTo(skx+skw-m2,sky+m2);c2.lineTo(skx+skw-m2,sky+skh*0.54);c2.quadraticCurveTo(skx+skw/2,sky+skh*0.86,skx+m2,sky+skh*0.54);c2.closePath();c2.fill();
+      [[0.20,0.64,0.16],[0.50,0.52,0.185],[0.80,0.64,0.16]].forEach(([px,py,pr])=>{const mx=skx+skw*px,my=sky+skh*py,mr=skw*pr;c2.fillStyle='#2E7D32';c2.beginPath();c2.moveTo(mx-mr,my);c2.lineTo(mx,my-mr*0.80);c2.lineTo(mx+mr,my);c2.closePath();c2.fill();});
+      const crx=skx+skw*0.50,cry=sky+skh*0.24;c2.fillStyle='#FEFEFE';c2.fillRect(crx-skw*0.046,cry-skh*0.20,skw*0.092,skh*0.31);c2.fillRect(crx-skw*0.148,cry-skh*0.112,skw*0.296,skh*0.068);c2.fillRect(crx-skw*0.148,cry-skh*0.030,skw*0.296,skh*0.068);break;
+    }
+    case 'Malta':{
+      vs(['#FEFEFE','#CF142B']);
+      const gcx=x+w*0.125,gcy=y+h*0.265,gcr=h*0.175,arm=gcr*0.36;
+      c2.fillStyle='#AAAAAA';c2.fillRect(gcx-gcr,gcy-arm,gcr*2,arm*2);c2.fillRect(gcx-arm,gcy-gcr,arm*2,gcr*2);
+      c2.fillStyle='#CF142B';c2.fillRect(gcx-gcr,gcy-arm*0.55,gcr*2,arm*1.10);c2.fillRect(gcx-arm*0.55,gcy-gcr,arm*1.10,gcr*2);break;
+    }
+    case 'Eslovénia':{
+      hs(['#003DA5','#FEFEFE','#ED1C24']);
+      const escx=x+w*0.072,escy=y+h*0.095,escw=w*0.292,esch=h*0.790;
+      c2.fillStyle='#003DA5';c2.beginPath();c2.moveTo(escx,escy);c2.lineTo(escx+escw,escy);c2.lineTo(escx+escw,escy+esch*0.60);c2.quadraticCurveTo(escx+escw/2,escy+esch,escx,escy+esch*0.60);c2.closePath();c2.fill();
+      for(let si=0;si<3;si++){const sx2=escx+escw*(0.22+si*0.28),sy2=escy+esch*0.145,sr=esch*0.082;c2.fillStyle='#FFD700';c2.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3-Math.PI/6,b=a+Math.PI/6;c2.lineTo(sx2+Math.cos(a)*sr,sy2+Math.sin(a)*sr);c2.lineTo(sx2+Math.cos(b)*sr*0.50,sy2+Math.sin(b)*sr*0.50);}c2.closePath();c2.fill();}
+      c2.fillStyle='#FEFEFE';[[0.22,0.44],[0.50,0.30],[0.78,0.44]].forEach(([px,py])=>{const mx=escx+escw*px,my=escy+esch*py;c2.beginPath();c2.moveTo(mx-escw*0.148,my+esch*0.110);c2.lineTo(mx,my-esch*0.142);c2.lineTo(mx+escw*0.148,my+esch*0.110);c2.closePath();c2.fill();});break;
+    }
+    case 'Chipre':{
+      c2.fillStyle='#FEFEFE';c2.fillRect(x,y,w,h);
+      c2.save();c2.translate(cx,cy-h*0.085);c2.scale(0.97,0.875);c2.fillStyle='#D57800';c2.beginPath();c2.moveTo(-w*0.350,h*0.040);c2.bezierCurveTo(-w*0.355,-h*0.092,-w*0.192,-h*0.218,0,-h*0.205);c2.bezierCurveTo(w*0.206,-h*0.218,w*0.350,-h*0.072,w*0.370,h*0.012);c2.bezierCurveTo(w*0.385,-h*0.018,w*0.438,-h*0.092,w*0.428,-h*0.124);c2.bezierCurveTo(w*0.410,-h*0.150,w*0.350,-h*0.082,w*0.350,h*0.012);c2.bezierCurveTo(w*0.250,h*0.080,w*0.078,h*0.148,-w*0.016,h*0.144);c2.bezierCurveTo(-w*0.155,h*0.144,-w*0.345,h*0.126,-w*0.350,h*0.040);c2.closePath();c2.fill();c2.restore();
+      c2.strokeStyle='#4E7A1E';c2.lineWidth=h*0.044;c2.lineCap='round';c2.beginPath();c2.moveTo(cx-w*0.210,cy+h*0.300);c2.quadraticCurveTo(cx,cy+h*0.125,cx+w*0.210,cy+h*0.300);c2.stroke();c2.beginPath();c2.moveTo(cx+w*0.210,cy+h*0.300);c2.quadraticCurveTo(cx,cy+h*0.125,cx-w*0.210,cy+h*0.300);c2.stroke();break;
+    }
+    default:{c2.fillStyle='#334';c2.fillRect(x,y,w,h);c2.fillStyle='#fff';c2.font=`bold ${h*0.4}px sans-serif`;c2.textAlign='center';c2.textBaseline='middle';c2.fillText('🏳',cx,cy);}
+  }
+  c2.restore();
+}
+
+// Arrancar
+window.speechSynthesis?.getVoices();
+restart();
+</script>
+</body>
+</html>
